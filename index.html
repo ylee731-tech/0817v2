@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lisse Somm - 品味時光，光影隨心</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- 登入頁面 -->
+    <div id="loginPage" class="page active">
+        <div class="login-container">
+            <div class="login-content">
+                <div class="logo">
+                    <h1>Lisse Somm</h1>
+                    <p class="slogan">品味時光，光影隨心</p>
+                </div>
+                <div class="login-form">
+                    <button id="googleLoginBtn" class="google-login-btn">
+                        <i class="fab fa-google"></i>
+                        使用 Google 帳號登入
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 心情記錄頁面 -->
+    <div id="moodPage" class="page">
+        <div class="mood-container">
+            <h2>今天的心情如何？</h2>
+            <div class="mood-grid">
+                <div class="mood-item" data-mood="excited">
+                    <i class="fas fa-star"></i>
+                    <span>興奮</span>
+                </div>
+                <div class="mood-item" data-mood="happy">
+                    <i class="fas fa-smile"></i>
+                    <span>開心</span>
+                </div>
+                <div class="mood-item" data-mood="calm">
+                    <i class="fas fa-heart"></i>
+                    <span>平靜</span>
+                </div>
+                <div class="mood-item" data-mood="relaxed">
+                    <i class="fas fa-leaf"></i>
+                    <span>放鬆</span>
+                </div>
+                <div class="mood-item" data-mood="romantic">
+                    <i class="fas fa-rose"></i>
+                    <span>浪漫</span>
+                </div>
+                <div class="mood-item" data-mood="contemplative">
+                    <i class="fas fa-moon"></i>
+                    <span>沉思</span>
+                </div>
+            </div>
+            <button id="skipMoodBtn" class="skip-btn">跳過</button>
+        </div>
+    </div>
+
+    <!-- 主頁面 -->
+    <div id="mainPage" class="page">
+        <div class="main-container">
+            <!-- 頂部狀態欄 -->
+            <div class="status-bar">
+                <div class="bluetooth-status">
+                    <i id="bluetoothIcon" class="fas fa-bluetooth-b"></i>
+                    <span id="bluetoothText">未連接</span>
+                </div>
+                <div class="user-info">
+                    <span id="userName">使用者</span>
+                    <i class="fas fa-user-circle"></i>
+                </div>
+            </div>
+
+            <!-- 酒櫃背景 -->
+            <div class="wine-cellar">
+                <div class="wine-bottles" id="wineBottles">
+                    <!-- 動態生成的酒瓶 -->
+                </div>
+            </div>
+
+            <!-- 功能按鈕 -->
+            <div class="function-buttons">
+                <button class="function-btn" data-page="timer">
+                    <i class="fas fa-clock"></i>
+                    <span>計時器</span>
+                </button>
+                <button class="function-btn" data-page="lighting">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>燈光控制</span>
+                </button>
+                <button class="function-btn" data-page="journal">
+                    <i class="fas fa-book-open"></i>
+                    <span>品飲日誌</span>
+                </button>
+                <button class="function-btn" data-page="badges">
+                    <i class="fas fa-trophy"></i>
+                    <span>我的勳章</span>
+                </button>
+                <button class="function-btn" data-page="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>設定</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 計時器頁面 -->
+    <div id="timerPage" class="page">
+        <div class="timer-container">
+            <div class="page-header">
+                <button class="back-btn" data-back="main">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>醒酒計時器</h2>
+            </div>
+            
+            <div class="timer-display">
+                <div id="timerDisplay" class="timer-countdown">00:00</div>
+                <div class="timer-label">醒酒時間</div>
+            </div>
+
+            <div class="timer-controls">
+                <div class="time-selector">
+                    <label>選擇時間</label>
+                    <input type="range" id="timeSlider" min="15" max="60" value="30" step="1">
+                    <div class="time-value">
+                        <span id="selectedTime">30</span> 秒
+                    </div>
+                </div>
+
+                <div class="timer-buttons">
+                    <button id="startTimerBtn" class="timer-btn start">
+                        <i class="fas fa-play"></i>
+                        開始
+                    </button>
+                    <button id="pauseTimerBtn" class="timer-btn pause" style="display: none;">
+                        <i class="fas fa-pause"></i>
+                        暫停
+                    </button>
+                    <button id="resetTimerBtn" class="timer-btn reset">
+                        <i class="fas fa-redo"></i>
+                        重置
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 燈光控制頁面 -->
+    <div id="lightingPage" class="page">
+        <div class="lighting-container">
+            <div class="page-header">
+                <button class="back-btn" data-back="main">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>氛圍燈光</h2>
+            </div>
+
+            <div class="lighting-preview">
+                <div id="lightPreview" class="light-bulb"></div>
+            </div>
+
+            <div class="color-picker">
+                <label>選擇顏色</label>
+                <input type="color" id="colorPicker" value="#ff6b6b">
+            </div>
+
+            <div class="blink-controls">
+                <label>閃爍模式</label>
+                <div class="blink-buttons">
+                    <button class="blink-btn" data-speed="fast">快</button>
+                    <button class="blink-btn active" data-speed="medium">中</button>
+                    <button class="blink-btn" data-speed="slow">慢</button>
+                </div>
+            </div>
+
+            <div class="lighting-actions">
+                <button id="applyLightingBtn" class="action-btn">
+                    <i class="fas fa-magic"></i>
+                    套用燈光
+                </button>
+                <button id="turnOffLightingBtn" class="action-btn secondary">
+                    <i class="fas fa-power-off"></i>
+                    關閉燈光
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 品飲日誌頁面 -->
+    <div id="journalPage" class="page">
+        <div class="journal-container">
+            <div class="page-header">
+                <button class="back-btn" data-back="main">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>品飲日誌</h2>
+                <button id="addJournalBtn" class="add-btn">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+
+            <div class="journal-list" id="journalList">
+                <!-- 動態生成的日誌項目 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 新增日誌頁面 -->
+    <div id="addJournalPage" class="page">
+        <div class="add-journal-container">
+            <div class="page-header">
+                <button class="back-btn" data-back="journal">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>新增品飲記錄</h2>
+            </div>
+
+            <div class="journal-form">
+                <div class="form-section">
+                    <label>酒標辨識</label>
+                    <button id="scanLabelBtn" class="scan-btn">
+                        <i class="fas fa-camera"></i>
+                        拍攝酒標
+                    </button>
+                </div>
+
+                <div class="form-section">
+                    <label>酒名</label>
+                    <input type="text" id="wineName" placeholder="輸入酒名">
+                </div>
+
+                <div class="form-section">
+                    <label>年份</label>
+                    <input type="number" id="wineYear" placeholder="年份">
+                </div>
+
+                <div class="form-section">
+                    <label>酒莊</label>
+                    <input type="text" id="wineVineyard" placeholder="酒莊名稱">
+                </div>
+
+                <div class="form-section">
+                    <label>酒種</label>
+                    <select id="wineType">
+                        <option value="">選擇酒種</option>
+                        <option value="red">紅酒</option>
+                        <option value="white">白酒</option>
+                        <option value="rose">粉紅酒</option>
+                        <option value="sparkling">氣泡酒</option>
+                        <option value="dessert">甜酒</option>
+                    </select>
+                </div>
+
+                <div class="form-section">
+                    <label>風味標籤</label>
+                    <div class="flavor-tags" id="flavorTags">
+                        <span class="flavor-tag" data-flavor="fruity">水果香</span>
+                        <span class="flavor-tag" data-flavor="floral">花香</span>
+                        <span class="flavor-tag" data-flavor="spicy">香料</span>
+                        <span class="flavor-tag" data-flavor="earthy">泥土香</span>
+                        <span class="flavor-tag" data-flavor="oaky">橡木香</span>
+                        <span class="flavor-tag" data-flavor="vanilla">香草</span>
+                        <span class="flavor-tag" data-flavor="chocolate">巧克力</span>
+                        <span class="flavor-tag" data-flavor="tobacco">菸草</span>
+                        <span class="flavor-tag" data-flavor="leather">皮革</span>
+                        <span class="flavor-tag" data-flavor="mineral">礦物</span>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <label>評分</label>
+                    <div class="rating-stars" id="ratingStars">
+                        <i class="fas fa-star" data-rating="1"></i>
+                        <i class="fas fa-star" data-rating="2"></i>
+                        <i class="fas fa-star" data-rating="3"></i>
+                        <i class="fas fa-star" data-rating="4"></i>
+                        <i class="fas fa-star" data-rating="5"></i>
+                    </div>
+                    <span class="rating-value">0.0</span>
+                </div>
+
+                <div class="form-section">
+                    <label>品飲筆記</label>
+                    <textarea id="tastingNotes" placeholder="記錄您的品飲感受..."></textarea>
+                </div>
+
+                <button id="saveJournalBtn" class="save-btn">
+                    <i class="fas fa-save"></i>
+                    儲存記錄
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 勳章頁面 -->
+    <div id="badgesPage" class="page">
+        <div class="badges-container">
+            <div class="page-header">
+                <button class="back-btn" data-back="main">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>我的勳章</h2>
+            </div>
+
+            <div class="badges-grid" id="badgesGrid">
+                <!-- 動態生成的勳章 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 設定頁面 -->
+    <div id="settingsPage" class="page">
+        <div class="settings-container">
+            <div class="page-header">
+                <button class="back-btn" data-back="main">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>設定</h2>
+            </div>
+
+            <div class="settings-form">
+                <div class="setting-item">
+                    <label>Email</label>
+                    <input type="email" id="userEmail" value="user@example.com">
+                </div>
+
+                <div class="setting-item">
+                    <label>帳號名稱</label>
+                    <input type="text" id="userDisplayName" value="葡萄酒愛好者">
+                </div>
+
+                <div class="setting-item">
+                    <label>設備名稱</label>
+                    <input type="text" id="deviceName" value="Lisse Somm 醒酒器">
+                </div>
+
+                <div class="setting-item readonly">
+                    <label>設備 ID</label>
+                    <span id="deviceId">LS-2024-001</span>
+                </div>
+
+                <div class="setting-item readonly">
+                    <label>VIP 等級</label>
+                    <span id="vipLevel">黃金會員</span>
+                </div>
+
+                <button id="logoutBtn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    登出
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 相機模擬器 -->
+    <div id="cameraModal" class="modal">
+        <div class="camera-container">
+            <div class="camera-header">
+                <h3>拍攝酒標</h3>
+                <button class="close-btn" id="closeCameraBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="camera-preview">
+                <div class="camera-placeholder">
+                    <i class="fas fa-camera"></i>
+                    <p>相機預覽區域</p>
+                </div>
+            </div>
+            <div class="camera-controls">
+                <button id="captureBtn" class="capture-btn">
+                    <i class="fas fa-circle"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
